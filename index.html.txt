@@ -1,0 +1,133 @@
+!DOCTYPE html
+html lang=pt-br
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleQuer casar comigotitle
+    style
+         Estilo Geral da Página 
+        body {
+            margin 0;
+            padding 0;
+            display flex;
+            flex-direction column;
+            justify-content center;
+            align-items center;
+            height 100vh;
+            background-color #fce4ec;  Fundo rosa claro 
+            font-family 'Arial', sans-serif;
+            overflow hidden;  Importante para o botão não criar barras de rolagem 
+        }
+
+         Estilo do Texto 
+        h1 {
+            color #d81b60;
+            font-size 3rem;
+            margin-bottom 50px;
+            text-shadow 2px 2px 4px rgba(0,0,0,0.1);
+            text-align center;
+        }
+
+         Container dos Botões 
+        .btn-container {
+            display flex;
+            gap 20px;
+            position relative;
+            width 100%;
+            justify-content center;
+            align-items center;
+        }
+
+         Estilo Básico dos Botões 
+        button {
+            padding 15px 40px;
+            font-size 1.2rem;
+            border none;
+            border-radius 50px;
+            cursor pointer;
+            transition transform 0.2s, box-shadow 0.2s;
+            font-weight bold;
+            z-index 10;  Garante que fiquem acima de outros elementos 
+        }
+
+         Botão SIM 
+        #btn-sim {
+            background-color #4caf50;
+            color white;
+            box-shadow 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        #btn-simhover {
+            transform scale(1.1);
+            background-color #45a049;
+        }
+
+         Botão NÃO 
+        #btn-nao {
+            background-color #f44336;
+            color white;
+            box-shadow 0 4px 6px rgba(0,0,0,0.2);
+            position relative;  Começa relativo, muda para absolute no JS 
+        }
+        
+    style
+head
+body
+
+    h1Quer casar comigo 💍h1
+
+    div class=btn-container
+        button id=btn-simSim!button
+        button id=btn-naoNãobutton
+    div
+
+    script
+        const btnNao = document.getElementById('btn-nao');
+        const btnSim = document.getElementById('btn-sim');
+
+         Função para mover o botão Não
+        function fugir() {
+             Pega as dimensões da janela e do botão
+            const larguraJanela = window.innerWidth;
+            const alturaJanela = window.innerHeight;
+
+             Calcula limites para o botão não sair da tela (margem de segurança de 20px)
+            const maxX = larguraJanela - btnNao.offsetWidth - 20;
+            const maxY = alturaJanela - btnNao.offsetHeight - 20;
+
+             Gera uma posição aleatória dentro dos limites
+            const aleatorioX = Math.max(20, Math.floor(Math.random()  maxX));
+            const aleatorioY = Math.max(20, Math.floor(Math.random()  maxY));
+
+             Aplica a nova posição
+            btnNao.style.position = fixed;  Usar fixed garante que ele se mova em relação à tela toda
+            btnNao.style.left = aleatorioX + px;
+            btnNao.style.top = aleatorioY + px;
+        }
+
+         Evento para Desktop (passar o mouse)
+        btnNao.addEventListener('mouseover', fugir);
+
+         Evento para Mobile (toque)
+        touchstart é ativado assim que o dedo encosta
+        btnNao.addEventListener('touchstart', (e) = {
+            e.preventDefault();  Evita que o clique aconteça no celular
+            fugir();
+        });
+
+         Caso o usuário consiga clicar (muito rápido ou erro de lógica)
+        btnNao.addEventListener('click', (e) = {
+            e.preventDefault();
+            fugir();
+        });
+        
+         Ação do botão SIM
+        btnSim.addEventListener('click', () = {
+            alert(Eu te amo! Prometo te fazer a pessoa mais feliz do mundo! ❤️);
+             Se quiser redirecionar, descomente a linha abaixo
+             window.location.href = httpswww.youtube.comwatchv=izGwDsrQ1eQ; 
+        });
+
+    script
+body
+html
